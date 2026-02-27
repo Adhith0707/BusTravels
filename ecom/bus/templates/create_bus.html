@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Bus</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 600px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            border-color: #2a5298;
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #2a5298;
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1e3c72;
+        }
+
+        .message {
+            text-align: center;
+            margin-bottom: 15px;
+            color: green;
+            font-weight: 500;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Add New Bus</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Bus Name</label>
+            <input type="text" name="busName" required>
+        </div>
+
+        <div class="form-group">
+            <label>Bus Number</label>
+            <input type="text" name="busNumber" required>
+        </div>
+
+        <div class="form-group">
+            <label>Bus Type</label>
+            <select name="busType" required>
+                <option value="AC">AC</option>
+                <option value="NON_AC">Non-AC</option>
+                <option value="SLEEPER">Sleeper</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Source</label>
+            <input type="text" name="source" required>
+        </div>
+
+        <div class="form-group">
+            <label>Destination</label>
+            <input type="text" name="destination" required>
+        </div>
+
+        <div class="form-group">
+            <label>Total Seats</label>
+            <input type="number" name="totalSeats" required>
+        </div>
+
+        <div class="form-group">
+            <label>Available Seats</label>
+            <input type="number" name="availableSeats" required>
+        </div>
+
+        <div class="form-group">
+            <label>Price Per Seat</label>
+            <input type="number" step="0.01" name="pricePerSeat" required>
+        </div>
+
+        <div class="form-group">
+            <label>Departure Time</label>
+            <input type="time" name="departureTime" required>
+        </div>
+
+        <div class="form-group">
+            <label>Arrival Time</label>
+            <input type="time" name="arrivalTime" required>
+        </div>
+
+        <div class="form-group">
+            <label>Bus Image</label>
+            <input type="file" name="busImage" required>
+        </div>
+
+        <button type="submit" class="btn">Add Bus</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="{% static 'css/my_bookings.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h1>My Bookings</h1>
+
+    {% if bookings %}
+        <div class="booking-grid">
+            {% for booking in bookings %}
+            <div class="booking-card">
+                
+                <h2>{{ booking.bus.bus_name }}</h2>
+
+                <p><strong>Bus Number:</strong> {{ booking.bus.bus_number }}</p>
+                <p><strong>Route:</strong> {{ booking.bus.source }} → {{ booking.bus.destination }}</p>
+                <p><strong>Departure:</strong> {{ booking.bus.departure_time }}</p>
+                <p><strong>Arrival:</strong> {{ booking.bus.arrival_time }}</p>
+                <p><strong>Price:</strong> ₹ {{ booking.bus.price_per_seat }}</p>
+                <p><strong>Booked On:</strong> {{ booking.booked_at }}</p>
+
+                <div class="status">
+                    <span class="confirmed">Confirmed</span>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-bookings">You have no bookings yet.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

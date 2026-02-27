@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Bus Booking</title>
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+
+<header>
+    <h2>Bus Booking Admin Dashboard</h2>
+</header>
+
+<div class="sidebar">
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'create_bus' %}">Manage Buses</a>
+    <a href="#">Bookings</a>
+    <a href="{% url 'users_list' %}">Users</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+<div class="main">
+
+    <!-- Dashboard Overview -->
+    <div class="card">
+        <h3>Dashboard Overview</h3>
+        <p><strong>Total Buses:</strong> {{ total_buses }}</p>
+        <p><strong>Total Users:</strong> {{ total_users }}</p>
+        <p><strong>Total Bookings:</strong> {{ total_bookings }}</p>
+    </div>
+
+    <!-- Bus List -->
+    <div class="card">
+        <h3>All Buses</h3>
+
+        <table>
+            <tr>
+                <th>Image</th>
+                <th>Bus Name</th>
+                <th>Bus Number</th>
+                <th>Route</th>
+                <th>Seats</th>
+                <th>Price</th>
+                <th>Departure</th>
+                <th>Arrival</th>
+            </tr>
+
+            {% for bus in buses %}
+            <tr>
+                <td>
+                    {% if bus.bus_image %}
+                        <img src="{{ bus.bus_image.url }}" width="80">
+                    {% endif %}
+                </td>
+                <td>{{ bus.bus_name }}</td>
+                <td>{{ bus.bus_number }}</td>
+                <td>{{ bus.source }} → {{ bus.destination }}</td>
+                <td>{{ bus.available_seats }} / {{ bus.total_seats }}</td>
+                <td>₹ {{ bus.price_per_seat }}</td>
+                <td>{{ bus.departure_time }}</td>
+                <td>{{ bus.arrival_time }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8">No buses added yet.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

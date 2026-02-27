@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Booking Platform</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="logo">GoBus</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Book Tickets</a>
+            <a href="#">Routes</a>
+            <a href="#">Offers</a>
+            <a href="{% url 'register'%}">register</a>
+            <a href="{% url 'login' %}" class="login-btn">Login</a>
+    
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Book Bus Tickets Easily</h1>
+        <p>Fast • Secure • Comfortable Travel</p>
+    </section>
+
+    <!-- Search Box -->
+    <section class="search-box">
+        <form>
+            <div class="form-group">
+                <label>From</label>
+                <input type="text" placeholder="Enter departure city">
+            </div>
+
+            <div class="form-group">
+                <label>To</label>
+                <input type="text" placeholder="Enter destination city">
+            </div>
+
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date">
+            </div>
+
+            <button type="submit">Search Buses</button>
+        </form>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="feature-card">
+            <h3>Easy Booking</h3>
+            <p>Book tickets in just a few clicks.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Secure Payment</h3>
+            <p>Multiple safe payment options.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>24/7 Support</h3>
+            <p>Customer support anytime.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 GoBus. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

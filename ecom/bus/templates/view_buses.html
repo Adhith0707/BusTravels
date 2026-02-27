@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Buses</title>
+    <link rel="stylesheet" href="{% static 'css/view_buses.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Available Buses</h1>
+
+    <div class="bus-grid">
+
+        {% for bus in buses %}
+        <div class="bus-card">
+
+            <h2>{{ bus.bus_name }}</h2>
+
+            <p><strong>Route:</strong> {{ bus.source }} → {{ bus.destination }}</p>
+            <p><strong>Departure:</strong> {{ bus.departure_time }}</p>
+            <p><strong>Arrival:</strong> {{ bus.arrival_time }}</p>
+            <p><strong>Price:</strong> ₹ {{ bus.price_per_seat }}</p>
+            <p><strong>Available Seats:</strong> {{ bus.available_seats }}</p>
+
+            {% if bus.available_seats > 0 %}
+    <a href="{% url 'create_booking' bus.id %}">
+        <button class="book-btn">Book Now</button>
+    </a>
+{% else %}
+    <button class="soldout-btn" disabled>Sold Out</button>
+{% endif %}
+        </div>
+        {% empty %}
+            <p>No buses available.</p>
+        {% endfor %}
+<div class="back-home">
+        <a href="{% url 'home' %}">
+            <button class="back-btn">← Back to Home</button>
+        </a>
+    </div>
+    </div>
+</div>
+
+</body>
+</html>

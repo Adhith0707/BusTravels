@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Bus</title>
+    <link rel="stylesheet" href="{% static 'css/userdashboard.css' %}">
+    <style>
+        .booking-container {
+            width: 500px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 20px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2a5298;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+        .info {
+            background: #f4f6f9;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="booking-container">
+
+    <h2>Book {{ bus.bus_name }}</h2>
+
+    <div class="info">
+        <p><strong>Route:</strong> {{ bus.source }} → {{ bus.destination }}</p>
+        <p><strong>Price:</strong> ₹ {{ bus.price_per_seat }}</p>
+        <p><strong>Available Seats:</strong> {{ bus.available_seats }}</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color:red;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Travel Date</label>
+        <input type="date" name="travel_date" required>
+
+        <label>Seat Number</label>
+        <input type="text" name="seat_number" placeholder="Example: A1" required>
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+</div>
+
+</body>
+</html>
